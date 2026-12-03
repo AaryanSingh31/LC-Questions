@@ -1,42 +1,49 @@
 class Solution {
 public:
-    bool dfs(unordered_map<int, vector<int>> &adj, vector<bool> &visited, int u, int n, stack<int> &st, vector<bool> &pathVisited){
-        visited[u] = true;
-        pathVisited[u] = true;
-        for(auto &v : adj[u]){
-            if(!visited[v] && dfs(adj, visited, v, n, st, pathVisited)){
-                return true; //cycle detected
-            }else if(pathVisited[v]){
-                return true; //cycle detected
+    vector<int> bfsTopoSort(unordered_map<int, vector<int>> &adj, vector<int> &inDeg, int n){
+        queue<int> q;
+        for(int i = 0; i < n; i++){
+            if(inDeg[i] == 0){
+                q.push(i);
+            }
+        }    
+            vector<int> res;
+            int cnt = 0;
+
+            while(!q.empty()){
+                int u = q.front();
+                q.pop();
+
+                res.push_back(u);
+                cnt++;
+
+                for(auto & v : adj[u]){
+                    inDeg[v]--;
+                    if(inDeg[v] == 0){
+                        q.push(v);
+                    }
+                }
+            }
+            if(cnt == n){
+                return res;
+            }else {
+                return {};
             }
         }
-        pathVisited[u] = false;
-        st.push(u);
-
-        return false;
-    }
     vector<int> findOrder(int n, vector<vector<int>>& nums) {
         unordered_map<int, vector<int>> adj;
-        vector<bool> visited(n, false);
-        vector<bool> pathVisited(n, false);
+        vector<int> inDeg(n, 0);
         stack<int> st;
         vector<int> ans;
+
         for(auto &vec : nums){
             int a = vec[0];
             int b = vec[1];
 
             //b-->a relation
             adj[b].push_back(a);
+            inDeg[a]++; // Arrow is going b to a, So inDeg aur a Will be increased.
         }
-        for(int i = 0; i < n; i++){
-            if(!visited[i] && dfs(adj, visited, i, n, st, pathVisited)){
-                return {};
-            }
-        }
-        while(!st.empty()){
-            ans.push_back(st.top());
-            st.pop();
-        }
-        return ans;
+        return bfsTopoSort(adj, inDeg, n);
     }
 };
