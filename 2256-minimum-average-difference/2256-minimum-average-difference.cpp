@@ -2,26 +2,20 @@ class Solution {
 public:
     int minimumAverageDifference(vector<int>& nums) {
         int n = nums.size();
-        vector<long long> pfx(n);
-        pfx[0] = nums[0];
-        if(n == 1) return 0;
-        for(int i = 1; i < n; i++){
-            pfx[i] = nums[i]+pfx[i-1];
-        }
-        long long mini = INT_MAX;
-        long long sum = pfx[n-1];
+        long long sum = 0;
         int idx = 0;
-        long long avg = 0;
+        int mini = INT_MAX;
+        long long leftSum = 0;
+        for(int & x : nums) sum += x;
         for(int i = 0; i < n; i++){
-            if(i == n-1){
-                avg = abs(pfx[i]/(i+1));
-            }
-            else avg = abs((pfx[i]/(i+1)) - (sum-pfx[i])/(n-i-1));
-            if(avg < mini){
-                mini = avg;
+            leftSum += nums[i];
+
+            long long leftAvg = leftSum/(i+1);
+            long long rightAvg = (i == n-1) ? 0 : (sum-leftSum)/(n-i-1);
+            if(mini > abs(leftAvg-rightAvg)){
+                mini = abs(leftAvg-rightAvg);
                 idx = i;
             }
-
         }
         return idx;
     }
