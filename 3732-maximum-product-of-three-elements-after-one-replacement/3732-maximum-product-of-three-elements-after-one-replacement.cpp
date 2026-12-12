@@ -2,10 +2,16 @@ class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
         int n = nums.size();
-        for(int i = 0; i < n; i++){
-            nums[i] = abs(nums[i]);
+        long long larg = 0, secLarg = 0;
+        for(int &num : nums){
+            num = abs(num);
+            if(larg < num){
+                secLarg = larg;
+                larg = num;
+            }else if(num > secLarg){
+                secLarg = num;
+            }
         }
-        sort(nums.begin(), nums.end());
-        return 1LL*100000*nums[n-1]*nums[n-2];
+        return 1LL*larg*secLarg*100'000;
     }
 };
