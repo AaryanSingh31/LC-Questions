@@ -3,16 +3,27 @@ public:
     vector<vector<int>> dirn = {
         {0,1}, {1,0}, {0,-1}, {-1,0}
     };
-    void dfs(vector<vector<int>>& land, int i, int j, int &r2, int &c2, int m, int n){
-        land[i][j] = 0;
-        r2 = max(r2, i);
-        c2 = max(c2, j);
+    void bfs(vector<vector<int>>& land, int i, int j, int &r2, int &c2, int m, int n){
+        queue<pair<int, int>> q;
+        q.push({i,j});
+        land[i][j]=0;
 
-        for(auto &it : dirn){
-            int n_i = i + it[0];
-            int n_j = j + it[1];
-            if(n_i >= 0 && n_i < m && n_j >= 0 && n_j < n && land[n_i][n_j] == 1){
-                dfs(land, n_i, n_j, r2, c2, m, n);
+        while(!q.empty()){
+            int x = q.front().first;
+            int y = q.front().second;
+            q.pop();
+
+            r2 = max(r2, x);
+            c2 = max(c2, y);
+
+            for(auto & it : dirn){
+                int i_ = x + it[0];
+                int j_ = y + it[1];
+
+                if(i_ >= 0 && i_ < m && j_ >= 0 && j_ < n && land[i_][j_] == 1){
+                    land[i_][j_] = 0;
+                    q.push({i_, j_});
+                }
             }
         }
     }
@@ -26,7 +37,7 @@ public:
                     int r1 = i, c1 = j;
                     int r2 = -1, c2 = -1;
 
-                    dfs(land, i, j, r2, c2, m, n);
+                    bfs(land, i, j, r2, c2, m, n);
                     ans.push_back({r1, c1, r2, c2});
                 }
             }
