@@ -4,7 +4,7 @@ vector<vector<int>> dirn = {
     {0,1},{1,0},{0,-1},{-1,0}
 };
     void dfs(int i, int j, int color, vector<vector<int>> &image, int m, int n, int orgColor){
-        image[i][j] = -1;
+        image[i][j] = color;
 
         for(auto &it : dirn){
             int n_i = i+it[0];
@@ -17,15 +17,9 @@ vector<vector<int>> dirn = {
     }
     vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {
         int m = image.size(), n = image[0].size();
+        if(image[sr][sc] == color) return image;
 
         dfs(sr,sc,color,image,m,n, image[sr][sc]);
-        for(int i = 0; i < m; i++){
-            for(int j = 0; j < n; j++){
-                if(image[i][j] == -1){
-                    image[i][j] = color;
-                }
-            }
-        }
         return image;
     }
 };
