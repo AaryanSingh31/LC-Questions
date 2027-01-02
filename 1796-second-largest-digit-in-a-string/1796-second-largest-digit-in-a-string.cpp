@@ -3,13 +3,14 @@ public:
     int secondHighest(string s) {
         int larg = -1, secLarg = -1;
         for(int i = 0; i < s.length(); ++i){
+            int d = s[i]-'0';
             if(s[i] >= '0' && s[i] <= '9'){
-                if(s[i]-'0' > larg){
+                if(d > larg){
                     secLarg = larg;
-                    larg = s[i]-'0';
+                    larg = d;
                     
-                }else if(s[i]-'0' < larg && s[i]-'0' > secLarg){
-                    secLarg = s[i]-'0';
+                }else if(d < larg && d > secLarg){
+                    secLarg = d;
                 }
             }
         }
